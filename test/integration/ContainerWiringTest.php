@@ -86,11 +86,13 @@ final class ContainerWiringTest extends TestCase
     #[Test]
     public function beforeAndAfterTogetherAreRejected(): void
     {
-        $container = $this->createContainer(listeners: [
-            Event::class => [
-                ['listener' => 'listener.a', 'before' => 'listener.b', 'after' => 'listener.c'],
+        $container = $this->createContainer(
+            listeners: [
+                Event::class => [
+                    ['listener' => 'listener.a', 'before' => 'listener.b', 'after' => 'listener.c'],
+                ],
             ],
-        ]);
+        );
 
         $this->expectException(InvalidListenerConfigurationException::class);
         $this->expectExceptionMessage(
@@ -104,7 +106,9 @@ final class ContainerWiringTest extends TestCase
     #[Test]
     public function callableStringIsNotAcceptedAsAListener(): void
     {
-        $container = $this->createContainer(listeners: [Event::class => ['strtolower']]);
+        $container = $this->createContainer(
+            listeners: [Event::class => ['strtolower']],
+        );
 
         $this->expectException(InvalidListenerConfigurationException::class);
         $this->expectExceptionMessage('Listener service "strtolower" is not registered in the container.');
@@ -195,7 +199,9 @@ final class ContainerWiringTest extends TestCase
     #[Test]
     public function invalidListenerEntryTypeIsRejected(): void
     {
-        $container = $this->createContainer(listeners: [Event::class => [['priority' => 5]]]);
+        $container = $this->createContainer(
+            listeners: [Event::class => [['priority' => 5]]],
+        );
 
         $this->expectException(InvalidListenerConfigurationException::class);
         $this->expectExceptionMessage('A listener entry must be a container service id or a callable; received null.');
@@ -290,11 +296,13 @@ final class ContainerWiringTest extends TestCase
     #[Test]
     public function priorityCombinedWithRelativePlacementIsRejected(): void
     {
-        $container = $this->createContainer(listeners: [
-            Event::class => [
-                ['listener' => 'listener.a', 'priority' => 5, 'after' => 'listener.b'],
+        $container = $this->createContainer(
+            listeners: [
+                Event::class => [
+                    ['listener' => 'listener.a', 'priority' => 5, 'after' => 'listener.b'],
+                ],
             ],
-        ]);
+        );
 
         $this->expectException(InvalidListenerConfigurationException::class);
         $this->expectExceptionMessage(
@@ -405,7 +413,9 @@ final class ContainerWiringTest extends TestCase
     #[Test]
     public function unregisteredListenerProviderServiceIsRejected(): void
     {
-        $container = $this->createContainer(listenerProviders: ['not.registered.Provider']);
+        $container = $this->createContainer(
+            listenerProviders: ['not.registered.Provider'],
+        );
 
         $this->expectException(InvalidListenerConfigurationException::class);
         $this->expectExceptionMessage(
@@ -418,7 +428,9 @@ final class ContainerWiringTest extends TestCase
     #[Test]
     public function unregisteredListenerServiceIsRejected(): void
     {
-        $container = $this->createContainer(listeners: [Event::class => ['not.registered.Service']]);
+        $container = $this->createContainer(
+            listeners: [Event::class => ['not.registered.Service']],
+        );
 
         $this->expectException(InvalidListenerConfigurationException::class);
         $this->expectExceptionMessage(
